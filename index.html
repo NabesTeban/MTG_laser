@@ -1,0 +1,2703 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#0d1016">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="MTG Laser Prep">
+  <title>MTG Laser Prep — Aluminium Anodisé Noir</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d1016'/%3E%3Crect x='14' y='8' width='36' height='48' rx='4' fill='%23161b24' stroke='%23f59e0b' stroke-width='3'/%3E%3Ccircle cx='32' cy='27' r='9' fill='none' stroke='%2338bdf8' stroke-width='2.5'/%3E%3Cpath d='M22 44h20M22 49h14' stroke='%23eef2f7' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E">
+  <style>
+    /* =========================================================
+       DESIGN TOKENS & RESET — THÈME ATELIER MAKER
+       ========================================================= */
+    :root {
+      --bg: #0d1016;
+      --panel: #161b24;
+      --panel-2: #1c2330;
+      --panel-3: #222b3a;
+      --border: #262e3d;
+      --border-strong: #364154;
+      --text: #eef2f7;
+      --muted: #94a3b8;
+      --amber: #f59e0b;
+      --amber-dim: rgba(245, 158, 11, 0.16);
+      --cyan: #38bdf8;
+      --cyan-dim: rgba(56, 189, 248, 0.16);
+      --danger: #ef4444;
+      --danger-dim: rgba(239, 68, 68, 0.18);
+      --success: #22c55e;
+      --radius: 12px;
+      --radius-sm: 8px;
+      --header-h: 52px;
+      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      width: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font);
+      font-size: 14px;
+      line-height: 1.4;
+      overflow: hidden;
+    }
+
+    button, input, select {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--panel-2);
+      border-radius: var(--radius-sm);
+      padding: 9px 12px;
+      font-weight: 600;
+      transition: background 0.15s, border-color 0.15s, transform 0.08s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      user-select: none;
+    }
+
+    button:active {
+      transform: scale(0.97);
+    }
+
+    button.primary {
+      background: var(--amber);
+      color: #0b0e14;
+      border-color: var(--amber);
+    }
+    button.primary:hover { background: #fbbf24; }
+
+    button.cyan {
+      background: var(--cyan-dim);
+      color: var(--cyan);
+      border-color: rgba(56, 189, 248, 0.45);
+    }
+
+    button.ghost {
+      background: transparent;
+      border-color: var(--border);
+      color: var(--muted);
+    }
+    button.ghost.active {
+      background: var(--amber-dim);
+      color: var(--amber);
+      border-color: var(--amber);
+    }
+
+    button.sm {
+      padding: 6px 10px;
+      font-size: 12px;
+    }
+
+    button:disabled {
+      opacity: 0.45;
+      pointer-events: none;
+    }
+
+    /* =========================================================
+       LAYOUT PRINCIPAL (MOBILE-FIRST -> DESKTOP 2 COLONNES)
+       ========================================================= */
+    .app-shell {
+      display: flex;
+      flex-direction: column;
+      height: 100dvh;
+      width: 100%;
+      overflow: hidden;
+    }
+
+    /* Barre supérieure */
+    .topbar {
+      height: var(--header-h);
+      min-height: var(--header-h);
+      background: var(--panel);
+      border-bottom: 1px solid var(--border);
+      padding: 0 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      z-index: 30;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .brand-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      background: linear-gradient(135deg, #1e293b, #0f172a);
+      border: 1px solid var(--amber);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-weight: 800;
+      font-size: 14px;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--muted);
+      display: none;
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .coverage-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      font-family: var(--mono);
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      color: var(--cyan);
+      white-space: nowrap;
+    }
+    .coverage-badge.warn {
+      background: var(--amber-dim);
+      border-color: var(--amber);
+      color: var(--amber);
+    }
+    .coverage-badge.danger {
+      background: var(--danger-dim);
+      border-color: var(--danger);
+      color: #fca5a5;
+    }
+
+    /* Corps principal */
+    .workspace {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    /* Zone Prévisualisation (Mobile : sticky en haut ~43%) */
+    .preview-pane {
+      flex: 0 0 43%;
+      min-height: 230px;
+      max-height: 48%;
+      background:
+        radial-gradient(circle at 50% 35%, rgba(56, 189, 248, 0.06), transparent 65%),
+        #080a0f;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .preview-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 6px 10px;
+      background: rgba(13, 16, 22, 0.85);
+      border-bottom: 1px solid rgba(38, 46, 61, 0.7);
+      flex-shrink: 0;
+      flex-wrap: wrap;
+    }
+
+    .segmented {
+      display: inline-flex;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 2px;
+      gap: 2px;
+    }
+    .segmented button {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 5px 8px;
+      font-size: 11.5px;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+    .segmented button.active {
+      background: var(--panel-3);
+      color: var(--text);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.4);
+    }
+
+    .zoom-controls {
+      display: none;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .preview-stage {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px;
+      overflow: auto;
+      position: relative;
+    }
+
+    .canvas-wrapper {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 10px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255,255,255,0.06);
+      max-height: 100%;
+      max-width: 100%;
+      line-height: 0;
+    }
+
+    #previewCanvas {
+      display: block;
+      max-height: 100%;
+      max-width: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: 10px;
+      user-select: none;
+    }
+    #previewCanvas.brush-active {
+      touch-action: none;
+      cursor: crosshair;
+    }
+
+    /* Barre flottante pinceau sur la preview */
+    .brush-strip {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 6px 10px;
+      background: rgba(22, 27, 36, 0.96);
+      border-top: 1px solid var(--amber);
+      flex-shrink: 0;
+      flex-wrap: wrap;
+    }
+    .brush-strip.visible { display: flex; }
+
+    /* Panneau de contrôles (Mobile : bas déroulant) */
+    .controls-pane {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      background: var(--panel);
+      overflow: hidden;
+    }
+
+    .tab-bar {
+      display: flex;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      padding: 4px 6px 0;
+      gap: 4px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      flex-shrink: 0;
+    }
+    .tab-bar::-webkit-scrollbar { display: none; }
+
+    .tab-btn {
+      flex: 1 0 auto;
+      border: 1px solid transparent;
+      border-bottom: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 10px 10px 9px;
+      font-size: 12.5px;
+      font-weight: 700;
+      border-radius: 8px 8px 0 0;
+      white-space: nowrap;
+      position: relative;
+    }
+    .tab-btn.active {
+      background: var(--panel);
+      color: var(--amber);
+      border-color: var(--border);
+    }
+    .tab-btn.active::after {
+      content: "";
+      position: absolute;
+      left: 8px;
+      right: 8px;
+      bottom: 0;
+      height: 2px;
+      background: var(--amber);
+      border-radius: 2px;
+    }
+
+    .tab-content-wrap {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      padding: 14px 14px 28px;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .tab-panel {
+      display: none;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .tab-panel.active { display: flex; }
+
+    /* =========================================================
+       DESKTOP >= 900px : 2 COLONNES
+       ========================================================= */
+    @media (min-width: 900px) {
+      .brand-sub { display: inline; margin-left: 6px; }
+      .workspace {
+        flex-direction: row-reverse;
+      }
+      .controls-pane {
+        flex: 0 0 420px;
+        width: 420px;
+        border-right: 1px solid var(--border);
+      }
+      .preview-pane {
+        flex: 1;
+        max-height: none;
+        min-height: 0;
+        border-bottom: none;
+      }
+      .zoom-controls {
+        display: inline-flex;
+      }
+      .preview-stage {
+        padding: 20px;
+      }
+    }
+
+    /* =========================================================
+       COMPOSANTS D'INTERFACE
+       ========================================================= */
+    .card-box {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .section-title {
+      font-size: 11.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .val-pill {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--cyan);
+      background: var(--bg);
+      padding: 2px 7px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 28px;
+      background: transparent;
+      margin: 0;
+    }
+    input[type="range"]::-webkit-slider-runnable-track {
+      height: 6px;
+      border-radius: 999px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--amber);
+      border: 2px solid #0d1016;
+      margin-top: -9px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.5);
+    }
+    input[type="range"]::-moz-range-track {
+      height: 6px;
+      border-radius: 999px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+    }
+    input[type="range"]::-moz-range-thumb {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--amber);
+      border: 2px solid #0d1016;
+    }
+
+    input[type="text"], select {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      color: var(--text);
+      outline: none;
+    }
+    input[type="text"]:focus, select:focus {
+      border-color: var(--cyan);
+    }
+
+    /* Switch toggle */
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 4px 0;
+      cursor: pointer;
+    }
+    .toggle-label {
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .toggle-hint {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .switch {
+      position: relative;
+      width: 44px;
+      height: 24px;
+      flex-shrink: 0;
+    }
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+    .slider {
+      position: absolute;
+      inset: 0;
+      background: var(--bg);
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      transition: 0.2s;
+    }
+    .slider::before {
+      content: "";
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      left: 2px;
+      top: 2px;
+      background: var(--muted);
+      border-radius: 50%;
+      transition: 0.2s;
+    }
+    .switch input:checked + .slider {
+      background: var(--amber-dim);
+      border-color: var(--amber);
+    }
+    .switch input:checked + .slider::before {
+      transform: translateX(20px);
+      background: var(--amber);
+    }
+
+    /* Zone d'import fichier */
+    .dropzone {
+      border: 1.5px dashed var(--border-strong);
+      border-radius: var(--radius);
+      padding: 14px;
+      text-align: center;
+      background: rgba(13, 16, 22, 0.5);
+      transition: border-color 0.2s, background 0.2s;
+      cursor: pointer;
+    }
+    .dropzone.dragover {
+      border-color: var(--amber);
+      background: var(--amber-dim);
+    }
+
+    /* Résultats Scryfall */
+    .scryfall-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(105px, 1fr));
+      gap: 8px;
+      max-height: 300px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+
+    .scry-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      transition: border-color 0.15s, transform 0.1s;
+    }
+    .scry-card:active { transform: scale(0.97); }
+    .scry-card.selected {
+      border-color: var(--amber);
+      box-shadow: 0 0 0 1px var(--amber);
+    }
+    .scry-card img {
+      width: 100%;
+      aspect-ratio: 63 / 88;
+      object-fit: cover;
+      background: #090b10;
+      display: block;
+    }
+    .scry-meta {
+      padding: 5px 6px;
+      font-size: 11px;
+    }
+    .scry-name {
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .scry-tags {
+      display: flex;
+      gap: 4px;
+      flex-wrap: wrap;
+      margin-top: 3px;
+    }
+    .tag {
+      font-size: 9.5px;
+      padding: 1px 5px;
+      border-radius: 4px;
+      background: var(--panel-3);
+      color: var(--cyan);
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+    .tag.amber {
+      background: var(--amber-dim);
+      color: var(--amber);
+    }
+
+    /* Bandeau horizontal des éditions alternatives */
+    .prints-strip {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 4px 2px 8px;
+      -webkit-overflow-scrolling: touch;
+    }
+    .prints-strip .scry-card {
+      flex: 0 0 88px;
+    }
+
+    /* Alertes & infos */
+    .info-box {
+      font-size: 12px;
+      color: var(--muted);
+      background: rgba(56, 189, 248, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      border-radius: var(--radius-sm);
+      padding: 9px 10px;
+      line-height: 1.45;
+    }
+    .info-box.warn {
+      background: var(--amber-dim);
+      border-color: rgba(245, 158, 11, 0.4);
+      color: #fde68a;
+    }
+
+    /* Barre de progression export */
+    .progress-wrap {
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px;
+    }
+    .progress-wrap.visible { display: flex; }
+    .progress-bar {
+      height: 8px;
+      background: var(--panel-3);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--amber), var(--cyan));
+      transition: width 0.15s;
+    }
+
+    /* Toast notification */
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%) translateY(90px);
+      background: #1e293b;
+      color: var(--text);
+      border: 1px solid var(--cyan);
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 10px 28px rgba(0,0,0,0.6);
+      z-index: 999;
+      opacity: 0;
+      transition: transform 0.25s ease, opacity 0.25s ease;
+      pointer-events: none;
+      max-width: 92vw;
+      text-align: center;
+    }
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    /* Inline preset save form */
+    .inline-form {
+      display: none;
+      gap: 6px;
+      align-items: center;
+    }
+    .inline-form.visible { display: flex; }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- BARRE SUPÉRIEURE -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="4" y="2" width="16" height="20" rx="2"/>
+            <circle cx="12" cy="10" r="3.5" stroke="#38bdf8"/>
+            <line x1="8" y1="17" x2="16" y2="17" stroke="#eef2f7"/>
+          </svg>
+        </div>
+        <div style="min-width:0">
+          <div class="brand-title">MTG Laser Prep <span class="brand-sub">— Aluminium Anodisé Noir</span></div>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <button id="btnQuickSource" class="sm cyan" title="Charger ou rechercher une carte">Charger</button>
+        <div id="coverageBadge" class="coverage-badge" title="Surface gravée (risque de chauffe > 55 %)">
+          <span>Gravé :</span><span id="coverageVal">-- %</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- ESPACE DE TRAVAIL -->
+    <main class="workspace">
+      <!-- ZONE PRÉVISUALISATION (STICKY EN HAUT SUR MOBILE, DROITE SUR DESKTOP) -->
+      <section class="preview-pane">
+        <div class="preview-toolbar">
+          <div class="segmented" role="group" aria-label="Mode d'aperçu">
+            <button class="active" data-view="metal">Métal</button>
+            <button data-view="laser">Laser brut</button>
+            <button data-view="zones">Zones</button>
+          </div>
+
+          <div class="row" style="gap:6px">
+            <button id="btnHoldOriginal" class="sm ghost" title="Maintenir appuyé pour voir la carte originale">Original</button>
+            <div class="zoom-controls segmented" id="zoomControls">
+              <button class="active" data-zoom="fit">Ajuster</button>
+              <button data-zoom="100">100%</button>
+              <button data-zoom="200">200%</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="preview-stage" id="previewStage">
+          <div class="canvas-wrapper" id="canvasWrapper">
+            <canvas id="previewCanvas" width="560" height="782"></canvas>
+          </div>
+        </div>
+
+        <!-- Barre pinceau tactile affichée uniquement quand le pinceau est actif -->
+        <div class="brush-strip" id="brushStrip">
+          <div class="segmented" id="brushModeSeg">
+            <button class="active" data-bmode="1" style="color:#38bdf8">Illustration</button>
+            <button data-bmode="2" style="color:#f59e0b">Texte 1-bit</button>
+            <button data-bmode="3" style="color:#f87171">Noir pur</button>
+          </div>
+          <div class="row" style="gap:6px">
+            <button id="btnBrushUndoTop" class="sm">Annuler</button>
+            <button id="btnBrushDone" class="sm primary">Terminer</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- PANNEAU CONTRÔLES (BAS SUR MOBILE, GAUCHE SUR DESKTOP) -->
+      <section class="controls-pane">
+        <nav class="tab-bar" role="tablist">
+          <button class="tab-btn active" data-tab="source" role="tab">1. Source</button>
+          <button class="tab-btn" data-tab="zones" role="tab">2. Format &amp; Zones</button>
+          <button class="tab-btn" data-tab="art" role="tab">3. Illustration</button>
+          <button class="tab-btn" data-tab="frame" role="tab">4. Cadre &amp; Texte</button>
+          <button class="tab-btn" data-tab="export" role="tab">5. Export</button>
+        </nav>
+
+        <div class="tab-content-wrap">
+          <!-- =================================================
+               ONGLET 1 : SOURCE (IMPORT + SCRYFALL)
+               ================================================= -->
+          <div class="tab-panel active" id="tab-source">
+            <div class="card-box">
+              <div class="section-title">
+                <span>Importer une image locale</span>
+                <span style="font-size:11px; color:var(--cyan)">Galerie / PC / Ctrl+V</span>
+              </div>
+              <div class="dropzone" id="dropzone">
+                <div style="font-weight:700; margin-bottom:4px">Toucher pour choisir une image</div>
+                <div style="font-size:12px; color:var(--muted)">PNG, JPG, WEBP — ou glisser-déposer / coller</div>
+                <input type="file" id="fileInput" accept="image/*" class="hidden">
+              </div>
+              <div class="row" style="justify-content:space-between">
+                <span id="currentCardLabel" style="font-size:12px; color:var(--muted); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; max-width:65%">Démo : Anneau Solaire (Prototype)</span>
+                <button id="btnFlipCard" class="sm cyan hidden">Retourner (Recto / Verso)</button>
+              </div>
+            </div>
+
+            <div class="card-box">
+              <div class="section-title">
+                <span>Recherche Scryfall (FR / EN)</span>
+                <span style="font-size:11px; color:var(--amber)">HD directe</span>
+              </div>
+              <div class="row" style="flex-wrap:nowrap">
+                <input type="text" id="scryQuery" placeholder="Ex: Sol Ring, Anneau solaire, Atraxa..." autocomplete="off">
+                <button id="btnScrySearch" class="primary" style="flex-shrink:0">Chercher</button>
+              </div>
+              <div class="row" style="justify-content:space-between">
+                <div class="segmented" id="scryUniqueSeg">
+                  <button class="active" data-unique="cards">Cartes uniques</button>
+                  <button data-unique="prints">Toutes les versions</button>
+                </div>
+                <span id="scryStatus" style="font-size:11.5px; color:var(--muted)">Prêt</span>
+              </div>
+
+              <!-- Bandeau des éditions alternatives de la carte sélectionnée -->
+              <div id="printsBox" class="hidden" style="margin-top:4px">
+                <div class="section-title" style="margin-bottom:6px">
+                  <span>Versions &amp; illustrations alternatives</span>
+                  <span id="printsCount" style="color:var(--amber)">0</span>
+                </div>
+                <div class="prints-strip" id="printsStrip"></div>
+              </div>
+
+              <!-- Grille de résultats -->
+              <div id="scryResults" class="scryfall-grid hidden"></div>
+            </div>
+          </div>
+
+          <!-- =================================================
+               ONGLET 2 : FORMAT & ZONES
+               ================================================= -->
+          <div class="tab-panel" id="tab-zones">
+            <div class="card-box">
+              <div class="section-title">Gabarit physique de la plaque</div>
+              <div class="field">
+                <select id="cardFormat">
+                  <option value="mtg">MTG Officiel : 63 × 88 mm (1488 × 2079 px à 600 DPI)</option>
+                  <option value="poker">Format Poker / Plaques US : 63,5 × 88,9 mm (1500 × 2100 px)</option>
+                </select>
+              </div>
+              <label class="toggle-row">
+                <div>
+                  <div class="toggle-label">Coins arrondis R3 mm</div>
+                  <div class="toggle-hint">Masque de sécurité pour les bords de la plaque</div>
+                </div>
+                <div class="switch">
+                  <input type="checkbox" id="optRoundCorners" checked>
+                  <span class="slider"></span>
+                </div>
+              </label>
+
+              <div class="field">
+                <div class="field-header">
+                  <span>Marge bordure noire (non gravée)</span>
+                  <span class="val-pill" id="valBorderMm">2.4 mm</span>
+                </div>
+                <input type="range" id="borderMm" min="0" max="4.5" step="0.1" value="2.4">
+              </div>
+            </div>
+
+            <div class="card-box">
+              <div class="section-title">Découpage Illustration vs Cadre/Texte</div>
+              <div class="grid-2" id="zonePresets">
+                <button class="sm" data-zpreset="m15">Cadre Standard (M15)</button>
+                <button class="sm" data-zpreset="retro">Cadre Rétro</button>
+                <button class="sm" data-zpreset="borderless">Borderless / Full-Art</button>
+                <button class="sm" data-zpreset="uniform">Uniforme (Token)</button>
+              </div>
+
+              <div class="grid-2" style="margin-top:4px">
+                <div class="field">
+                  <div class="field-header"><span>Haut</span><span class="val-pill" id="valBoxTop">11.5%</span></div>
+                  <input type="range" id="boxTop" min="0" max="90" step="0.5" value="11.5">
+                </div>
+                <div class="field">
+                  <div class="field-header"><span>Bas</span><span class="val-pill" id="valBoxBottom">55.5%</span></div>
+                  <input type="range" id="boxBottom" min="10" max="100" step="0.5" value="55.5">
+                </div>
+                <div class="field">
+                  <div class="field-header"><span>Gauche</span><span class="val-pill" id="valBoxLeft">8.0%</span></div>
+                  <input type="range" id="boxLeft" min="0" max="45" step="0.5" value="8">
+                </div>
+                <div class="field">
+                  <div class="field-header"><span>Droite</span><span class="val-pill" id="valBoxRight">92.0%</span></div>
+                  <input type="range" id="boxRight" min="55" max="100" step="0.5" value="92">
+                </div>
+              </div>
+            </div>
+
+            <div class="card-box">
+              <div class="section-title">Pinceau de masque tactile (sur l'aperçu)</div>
+              <button id="btnToggleBrush" class="cyan" style="width:100%">Activer le pinceau sur l'aperçu</button>
+              <div class="field">
+                <div class="field-header">
+                  <span>Taille du pinceau</span>
+                  <span class="val-pill" id="valBrushSize">18 px</span>
+                </div>
+                <input type="range" id="brushSize" min="4" max="50" step="1" value="18">
+              </div>
+              <div class="grid-2">
+                <button id="btnBrushUndo" class="sm">Annuler trait</button>
+                <button id="btnBrushReset" class="sm">Réinitialiser masque</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- =================================================
+               ONGLET 3 : ILLUSTRATION
+               ================================================= -->
+          <div class="tab-panel" id="tab-art">
+            <div class="card-box">
+              <div class="section-title">
+                <span>Presets rapides</span>
+                <button id="btnOpenSavePreset" class="sm ghost">+ Sauvegarder</button>
+              </div>
+              <select id="presetSelect"></select>
+              <div class="inline-form" id="savePresetForm">
+                <input type="text" id="newPresetName" placeholder="Nom de votre preset...">
+                <button id="btnConfirmSavePreset" class="sm primary">OK</button>
+                <button id="btnCancelSavePreset" class="sm">✕</button>
+              </div>
+            </div>
+
+            <div class="card-box">
+              <div class="section-title">Mode de rendu de l'illustration</div>
+              <div class="field">
+                <select id="artMode">
+                  <option value="dither">Tramage (Dithering) — Recommandé métal</option>
+                  <option value="binary">Binaire pur (1-bit N&amp;B sans nuances)</option>
+                  <option value="gray">Niveaux de gris (Laisser xTool tramer)</option>
+                </select>
+              </div>
+
+              <div class="field" id="ditherAlgoWrap">
+                <div class="field-header"><span>Algorithme de tramage</span></div>
+                <select id="ditherAlgo">
+                  <option value="jarvis">Jarvis-Judice-Ninke (Défaut — Fin &amp; détaillé)</option>
+                  <option value="stucki">Stucki (Contraste net &amp; propre)</option>
+                  <option value="atkinson">Atkinson (Style gravure haute netteté)</option>
+                  <option value="floyd">Floyd-Steinberg (Classique)</option>
+                  <option value="bayer">Bayer 4×4 (Trame ordonnée géométrique)</option>
+                </select>
+              </div>
+
+              <div class="field hidden" id="artThresholdWrap">
+                <div class="field-header"><span>Seuil binaire 1-bit</span><span class="val-pill" id="valArtThreshold">128</span></div>
+                <input type="range" id="artThreshold" min="20" max="235" step="1" value="128">
+              </div>
+            </div>
+
+            <div class="card-box">
+              <div class="section-title">Niveaux &amp; Netteté (Aluminium anodisé)</div>
+              <div class="field">
+                <div class="field-header"><span>Point Noir (Ombres pures)</span><span class="val-pill" id="valBlackPt">15</span></div>
+                <input type="range" id="blackPt" min="0" max="120" step="1" value="15">
+              </div>
+              <div class="field">
+                <div class="field-header"><span>Point Blanc (Hauts reflets)</span><span class="val-pill" id="valWhitePt">242</span></div>
+                <input type="range" id="whitePt" min="135" max="255" step="1" value="242">
+              </div>
+              <div class="field">
+                <div class="field-header"><span>Gamma / Tons moyens</span><span class="val-pill" id="valGamma">1.30</span></div>
+                <input type="range" id="gamma" min="0.40" max="2.50" step="0.05" value="1.30">
+              </div>
+              <div class="field">
+                <div class="field-header"><span>Accentuation (Unsharp Mask)</span><span class="val-pill" id="valSharpen">70 %</span></div>
+                <input type="range" id="sharpen" min="0" max="200" step="5" value="70">
+              </div>
+              <label class="toggle-row">
+                <span class="toggle-label">Inverser l'illustration</span>
+                <div class="switch">
+                  <input type="checkbox" id="invertArt">
+                  <span class="slider"></span>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <!-- =================================================
+               ONGLET 4 : CADRE & TEXTE (1-BIT NET)
+               ================================================= -->
+          <div class="tab-panel" id="tab-frame">
+            <div class="card-box">
+              <label class="toggle-row">
+                <div>
+                  <div class="toggle-label">Désactiver le calque Cadre/Texte</div>
+                  <div class="toggle-hint">Traiter toute la carte comme une illustration</div>
+                </div>
+                <div class="switch">
+                  <input type="checkbox" id="disableFrame">
+                  <span class="slider"></span>
+                </div>
+              </label>
+            </div>
+
+            <div class="card-box" id="frameControlsBox">
+              <div class="section-title">Polarité &amp; Extraction 1-bit</div>
+              <div class="field">
+                <select id="frameMode">
+                  <option value="silver_on_black">Texte Argent sur Fond Noir (Anti-chauffe / Recommandé)</option>
+                  <option value="faithful">Fidèle à la carte (Clair = Gravé)</option>
+                  <option value="adaptive">Détection de contours / Micro-texte (Adaptatif)</option>
+                </select>
+              </div>
+              <div class="info-box" id="frameModeHint">
+                Grave uniquement les lettres, symboles de mana et filets en argent fin sur l'aluminium noir. Réduit fortement la chauffe sur plaques 0,2 mm.
+              </div>
+
+              <div class="field">
+                <div class="field-header"><span>Seuil / Sensibilité 1-bit</span><span class="val-pill" id="valFrameThresh">115</span></div>
+                <input type="range" id="frameThresh" min="20" max="230" step="1" value="115">
+              </div>
+
+              <div class="field">
+                <div class="field-header"><span>Renforcement micro-texte</span><span class="val-pill" id="valFrameBoost">35 %</span></div>
+                <input type="range" id="frameBoost" min="0" max="100" step="5" value="35">
+              </div>
+            </div>
+          </div>
+
+          <!-- =================================================
+               ONGLET 5 : EXPORT XTOOL (600 DPI)
+               ================================================= -->
+          <div class="tab-panel" id="tab-export">
+            <div class="card-box">
+              <div class="section-title">Paramètres xTool Creative Space / Studio</div>
+              <div class="field">
+                <div class="field-header"><span>Résolution d'export</span></div>
+                <select id="exportDpi">
+                  <option value="600">600 DPI — Haute précision xTool (Recommandé)</option>
+                  <option value="300">300 DPI — Rapide / Léger</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <div class="field-header"><span>Polarité des fichiers PNG</span></div>
+                <select id="exportPolarity">
+                  <option value="xcs_direct">Direct xTool : Noir = Gravé (sans cocher Inverser dans XCS)</option>
+                  <option value="metal_visual">Visuel Métal : Blanc = Gravé (cocher Inverser dans XCS)</option>
+                </select>
+              </div>
+
+              <label class="toggle-row">
+                <div>
+                  <div class="toggle-label">Fond transparent (zones non gravées)</div>
+                  <div class="toggle-hint">Superposition exacte à X=0, Y=0 dans xTool</div>
+                </div>
+                <div class="switch">
+                  <input type="checkbox" id="exportTransparent" checked>
+                  <span class="slider"></span>
+                </div>
+              </label>
+            </div>
+
+            <div class="progress-wrap" id="exportProgress">
+              <div class="row" style="justify-content:space-between; font-size:12px">
+                <span id="exportProgressText">Calcul 600 DPI en cours...</span>
+                <span id="exportProgressPct" style="font-family:var(--mono); color:var(--amber)">0%</span>
+              </div>
+              <div class="progress-bar"><div class="progress-fill" id="exportProgressFill"></div></div>
+            </div>
+
+            <div class="card-box">
+              <div class="section-title">Téléchargements prêts à graver</div>
+              <button id="btnExpLayer1" class="cyan" style="width:100%">1. Calque Illustration (PNG)</button>
+              <button id="btnExpLayer2" class="cyan" style="width:100%">2. Calque Cadre &amp; Textes (PNG)</button>
+              <button id="btnExpCombined" style="width:100%">3. Image Combinée (PNG)</button>
+              <button id="btnExpZip" class="primary" style="width:100%">Tout télécharger en ZIP (2 calques + combiné)</button>
+              <button id="btnShareMobile" class="hidden" style="width:100%; border-color:var(--success); color:#86efac">Partager vers Drive / Mobile</button>
+            </div>
+
+            <div class="info-box warn">
+              <strong>Conseil alu 0,2 mm :</strong> Si la surface gravée dépasse <strong>55 %</strong>, privilégiez une vitesse élevée (1800–2500 mm/s) et une puissance modérée pour éviter le tuilage thermique de la plaque.
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    /* =========================================================================
+       MTG LASER PREP — APPLICATION AUTONOME 100 % CLIENT
+       ========================================================================= */
+    (() => {
+      'use strict';
+
+      // Dimensions physiques & résolutions
+      const FORMATS = {
+        mtg:   { name: '63x88mm', wMm: 63.0, hMm: 88.0, dpi600: [1488, 2079], dpi300: [744, 1040] },
+        poker: { name: '63.5x88.9mm', wMm: 63.5, hMm: 88.9, dpi600: [1500, 2100], dpi300: [750, 1050] }
+      };
+
+      // Presets de zones (en %)
+      const ZONE_PRESETS = {
+        m15:        { top: 11.5, bottom: 55.5, left: 8.0, right: 92.0 },
+        retro:      { top: 11.0, bottom: 54.5, left: 10.5, right: 89.5 },
+        borderless: { top: 0.0,  bottom: 57.0, left: 0.0, right: 100.0 },
+        uniform:    { top: 0.0,  bottom: 100.0, left: 0.0, right: 100.0 }
+      };
+
+      // Presets de traitement intégrés
+      const BUILTIN_PRESETS = [
+        {
+          id: 'alu_jarvis',
+          name: 'Alu 0.2mm — Tramage Jarvis (Équilibré)',
+          settings: {
+            artMode: 'dither', ditherAlgo: 'jarvis', blackPt: 15, whitePt: 242, gamma: 1.30, sharpen: 70,
+            artThreshold: 128, invertArt: false, disableFrame: false, frameMode: 'silver_on_black', frameThresh: 115, frameBoost: 35
+          }
+        },
+        {
+          id: 'borderless_stucki',
+          name: 'Commandant Borderless — Stucki Contrasté',
+          settings: {
+            artMode: 'dither', ditherAlgo: 'stucki', blackPt: 24, whitePt: 235, gamma: 1.40, sharpen: 95,
+            artThreshold: 128, invertArt: false, disableFrame: false, frameMode: 'adaptive', frameThresh: 28, frameBoost: 55
+          }
+        },
+        {
+          id: 'token_binary',
+          name: 'Sketch / Token — Binaire 1-bit Pur',
+          settings: {
+            artMode: 'binary', ditherAlgo: 'jarvis', blackPt: 18, whitePt: 238, gamma: 1.15, sharpen: 80,
+            artThreshold: 126, invertArt: false, disableFrame: false, frameMode: 'silver_on_black', frameThresh: 120, frameBoost: 30
+          }
+        },
+        {
+          id: 'faithful_silver',
+          name: 'Cadre Clair Gravé (Texte Noir sur Argent)',
+          settings: {
+            artMode: 'dither', ditherAlgo: 'jarvis', blackPt: 12, whitePt: 245, gamma: 1.25, sharpen: 65,
+            artThreshold: 128, invertArt: false, disableFrame: false, frameMode: 'faithful', frameThresh: 125, frameBoost: 25
+          }
+        }
+      ];
+
+      // État global de l'application
+      const state = {
+        sourceImg: null,          // HTMLImageElement ou HTMLCanvasElement
+        cardTitle: 'anneau-solaire-demo',
+        cardFaces: null,          // Pour les cartes recto-verso Scryfall
+        currentFaceIdx: 0,
+        viewMode: 'metal',        // 'metal' | 'laser' | 'zones'
+        holdOriginal: false,
+        zoom: 'fit',              // 'fit' | '100' | '200'
+
+        // Format & Zones
+        format: 'mtg',
+        roundCorners: true,
+        borderMm: 2.4,
+        boxTop: 11.5,
+        boxBottom: 55.5,
+        boxLeft: 8.0,
+        boxRight: 92.0,
+
+        // Pinceau de masque
+        brushActive: false,
+        brushMode: 1,             // 1: Illustration, 2: Texte 1-bit, 3: Noir pur
+        brushSize: 18,
+        isDrawing: false,
+        lastPt: null,
+
+        // Illustration
+        artMode: 'dither',
+        ditherAlgo: 'jarvis',
+        blackPt: 15,
+        whitePt: 242,
+        gamma: 1.30,
+        sharpen: 70,
+        artThreshold: 128,
+        invertArt: false,
+
+        // Cadre & Texte
+        disableFrame: false,
+        frameMode: 'silver_on_black',
+        frameThresh: 115,
+        frameBoost: 35,
+
+        // Export
+        exportDpi: 600,
+        exportPolarity: 'xcs_direct',
+        exportTransparent: true,
+
+        // Scryfall
+        scryUnique: 'cards'
+      };
+
+      // Canvas de prévisualisation & masque normalisé
+      const PREVIEW_W = 560;
+      const MASK_W = 280;
+      const MASK_H = 391;
+      const maskCanvas = document.createElement('canvas');
+      maskCanvas.width = MASK_W;
+      maskCanvas.height = MASK_H;
+      const maskCtx = maskCanvas.getContext('2d', { willReadFrequently: true });
+      const maskHistory = [];
+
+      const previewCanvas = document.getElementById('previewCanvas');
+      const previewCtx = previewCanvas.getContext('2d', { willReadFrequently: true });
+
+      let renderTimer = null;
+
+      /* =====================================================================
+         UTILITAIRES UI & TOAST
+         ===================================================================== */
+      const $ = (id) => document.getElementById(id);
+
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = $('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+      }
+
+      function slugify(str) {
+        return (str || 'carte-mtg')
+          .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+          .toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'carte-mtg';
+      }
+
+      /* =====================================================================
+         CARTE DE DÉMONSTRATION SYNTHÉTIQUE AU DÉMARRAGE
+         ===================================================================== */
+      function createDemoCard() {
+        const c = document.createElement('canvas');
+        c.width = 744;
+        c.height = 1040;
+        const ctx = c.getContext('2d');
+
+        // Bordure noire MTG
+        ctx.fillStyle = '#0d0f12';
+        ctx.fillRect(0, 0, c.width, c.height);
+
+        // Corps cadre artefact argenté/gris clair
+        const frameGrad = ctx.createLinearGradient(0, 0, c.width, c.height);
+        frameGrad.addColorStop(0, '#c8d0da');
+        frameGrad.addColorStop(0.5, '#9eaab8');
+        frameGrad.addColorStop(1, '#bcc6d2');
+        roundRect(ctx, 32, 32, 680, 976, 22);
+        ctx.fillStyle = frameGrad;
+        ctx.fill();
+
+        // Barre de titre
+        roundRect(ctx, 54, 52, 636, 56, 12);
+        ctx.fillStyle = '#e5ebf2';
+        ctx.fill();
+        ctx.lineWidth = 3;
+        ctx.strokeStyle = '#252c36';
+        ctx.stroke();
+
+        ctx.fillStyle = '#11151c';
+        ctx.font = 'bold 30px Georgia, serif';
+        ctx.fillText('Anneau Solaire', 74, 90);
+
+        // Coût de mana {1}
+        ctx.beginPath();
+        ctx.arc(656, 80, 19, 0, Math.PI * 2);
+        ctx.fillStyle = '#c4cbd4';
+        ctx.fill();
+        ctx.strokeStyle = '#11151c';
+        ctx.lineWidth = 2.5;
+        ctx.stroke();
+        ctx.fillStyle = '#11151c';
+        ctx.font = 'bold 24px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('1', 656, 89);
+        ctx.textAlign = 'left';
+
+        // Boîte d'illustration (M15 proportions ~ 8%..92%, 11.5%..55.5%)
+        const ax = 60, ay = 120, aw = 624, ah = 456;
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(ax, ay, aw, ah);
+        ctx.clip();
+
+        // Fond cosmique dégradé contrasté
+        const bgGrad = ctx.createRadialGradient(ax + aw * 0.5, ay + ah * 0.46, 20, ax + aw * 0.5, ay + ah * 0.46, 360);
+        bgGrad.addColorStop(0, '#fff7d6');
+        bgGrad.addColorStop(0.22, '#f59e0b');
+        bgGrad.addColorStop(0.5, '#4c1d95');
+        bgGrad.addColorStop(0.82, '#131624');
+        bgGrad.addColorStop(1, '#06070c');
+        ctx.fillStyle = bgGrad;
+        ctx.fillRect(ax, ay, aw, ah);
+
+        // Rayons solaires
+        ctx.translate(ax + aw * 0.5, ay + ah * 0.46);
+        for (let i = 0; i < 24; i++) {
+          ctx.rotate((Math.PI * 2) / 24);
+          ctx.beginPath();
+          ctx.moveTo(68, -4);
+          ctx.lineTo(240, 0);
+          ctx.lineTo(68, 4);
+          ctx.closePath();
+          ctx.fillStyle = i % 2 === 0 ? 'rgba(255, 240, 190, 0.55)' : 'rgba(255, 190, 80, 0.25)';
+          ctx.fill();
+        }
+
+        // Anneau métallique gravé
+        ctx.beginPath();
+        ctx.arc(0, 0, 118, 0, Math.PI * 2);
+        ctx.lineWidth = 34;
+        ctx.strokeStyle = '#1f2430';
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.arc(0, 0, 118, 0, Math.PI * 2);
+        ctx.lineWidth = 22;
+        const ringGrad = ctx.createLinearGradient(-120, -120, 120, 120);
+        ringGrad.addColorStop(0, '#ffffff');
+        ringGrad.addColorStop(0.4, '#fbbf24');
+        ringGrad.addColorStop(0.75, '#78350f');
+        ringGrad.addColorStop(1, '#fef3c7');
+        ctx.strokeStyle = ringGrad;
+        ctx.stroke();
+
+        // Cœur lumineux
+        ctx.beginPath();
+        ctx.arc(0, 0, 52, 0, Math.PI * 2);
+        ctx.fillStyle = '#fffbeb';
+        ctx.fill();
+        ctx.restore();
+
+        // Bordure de l'illustration
+        ctx.strokeStyle = '#1b212a';
+        ctx.lineWidth = 4;
+        ctx.strokeRect(ax, ay, aw, ah);
+
+        // Ligne de type
+        roundRect(ctx, 54, 588, 636, 48, 10);
+        ctx.fillStyle = '#e5ebf2';
+        ctx.fill();
+        ctx.lineWidth = 3;
+        ctx.strokeStyle = '#252c36';
+        ctx.stroke();
+        ctx.fillStyle = '#11151c';
+        ctx.font = 'bold 25px Georgia, serif';
+        ctx.fillText('Artefact', 74, 621);
+
+        // Boîte de texte
+        roundRect(ctx, 58, 646, 628, 300, 8);
+        ctx.fillStyle = '#edf1f6';
+        ctx.fill();
+        ctx.lineWidth = 3;
+        ctx.strokeStyle = '#252c36';
+        ctx.stroke();
+
+        ctx.fillStyle = '#0f131a';
+        ctx.font = '26px Georgia, serif';
+        ctx.fillText('{T} : Ajoutez {C}{C}.', 84, 720);
+
+        ctx.strokeStyle = '#b4becb';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(84, 765);
+        ctx.lineTo(660, 765);
+        ctx.stroke();
+
+        ctx.fillStyle = '#2d3748';
+        ctx.font = 'italic 22px Georgia, serif';
+        ctx.fillText('« Un éclat d’aluminium pur révélé', 84, 815);
+        ctx.fillText('sur l’obsidienne anodisée. »', 84, 848);
+
+        // Pied de carte
+        ctx.fillStyle = '#e2e8f0';
+        ctx.font = '16px monospace';
+        ctx.fillText('63 × 88 mm  •  LASER FIBRE 20W  •  PROTOTYPE', 64, 984);
+
+        return c;
+      }
+
+      function roundRect(ctx, x, y, w, h, r) {
+        ctx.beginPath();
+        ctx.moveTo(x + r, y);
+        ctx.lineTo(x + w - r, y);
+        ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+        ctx.lineTo(x + w, y + h - r);
+        ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+        ctx.lineTo(x + r, y + h);
+        ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+        ctx.lineTo(x, y + r);
+        ctx.quadraticCurveTo(x, y, x + r, y);
+        ctx.closePath();
+      }
+
+      /* =====================================================================
+         MOTEUR DE TRAITEMENT D'IMAGE (RAPIDE PREVIEW + EXACT 600 DPI)
+         ===================================================================== */
+
+      // Flou boîte séparable rapide pour Unsharp Mask
+      function boxBlurGray(src, w, h, radius) {
+        const tmp = new Float32Array(w * h);
+        const dst = new Float32Array(w * h);
+        const div = radius * 2 + 1;
+
+        // Horizontal
+        for (let y = 0; y < h; y++) {
+          const row = y * w;
+          let sum = 0;
+          for (let i = -radius; i <= radius; i++) {
+            const x = i < 0 ? 0 : (i >= w ? w - 1 : i);
+            sum += src[row + x];
+          }
+          for (let x = 0; x < w; x++) {
+            tmp[row + x] = sum / div;
+            const xOut = x - radius < 0 ? 0 : x - radius;
+            const xIn = x + radius + 1 >= w ? w - 1 : x + radius + 1;
+            sum += src[row + xIn] - src[row + xOut];
+          }
+        }
+        // Vertical
+        for (let x = 0; x < w; x++) {
+          let sum = 0;
+          for (let i = -radius; i <= radius; i++) {
+            const y = i < 0 ? 0 : (i >= h ? h - 1 : i);
+            sum += tmp[y * w + x];
+          }
+          for (let y = 0; y < h; y++) {
+            dst[y * w + x] = sum / div;
+            const yOut = y - radius < 0 ? 0 : y - radius;
+            const yIn = y + radius + 1 >= h ? h - 1 : y + radius + 1;
+            sum += tmp[yIn * w + x] - tmp[yOut * w + x];
+          }
+        }
+        return dst;
+      }
+
+      // Intégrale d'image (Summed-Area Table) O(1) par pixel pour seuillage adaptatif
+      function buildIntegralImage(gray, w, h) {
+        const sat = new Float64Array((w + 1) * (h + 1));
+        const stride = w + 1;
+        for (let y = 0; y < h; y++) {
+          let rowSum = 0;
+          const gRow = y * w;
+          const sRow = (y + 1) * stride;
+          const sPrev = y * stride;
+          for (let x = 0; x < w; x++) {
+            rowSum += gray[gRow + x];
+            sat[sRow + x + 1] = sat[sPrev + x + 1] + rowSum;
+          }
+        }
+        return sat;
+      }
+
+      // Matrice Bayer 4x4 normalisée [0..255]
+      const BAYER4 = [
+        [ 0,  8,  2, 10],
+        [12,  4, 14,  6],
+        [ 3, 11,  1,  9],
+        [15,  7, 13,  5]
+      ].map(row => row.map(v => ((v + 0.5) / 16) * 255));
+
+      /**
+       * Calcule les deux calques binaires/gris :
+       * - layerArt : Uint8Array(w*h) -> 0 (non gravé) .. 255 (gravé à 100%)
+       * - layerFrame : Uint8Array(w*h) -> 0 ou 255
+       * - zoneMap : Uint8Array(w*h) -> 0: bordure/noir, 1: illustration, 2: cadre/texte
+       */
+      function processImage(w, h) {
+        const fmt = FORMATS[state.format];
+
+        // 1. Dessiner la source redimensionnée aux dimensions exactes (cover)
+        const srcCanvas = document.createElement('canvas');
+        srcCanvas.width = w;
+        srcCanvas.height = h;
+        const sCtx = srcCanvas.getContext('2d', { willReadFrequently: true });
+        sCtx.fillStyle = '#000000';
+        sCtx.fillRect(0, 0, w, h);
+
+        if (state.sourceImg) {
+          const iw = state.sourceImg.naturalWidth || state.sourceImg.width;
+          const ih = state.sourceImg.naturalHeight || state.sourceImg.height;
+          const scale = Math.max(w / iw, h / ih);
+          const dw = iw * scale;
+          const dh = ih * scale;
+          sCtx.drawImage(state.sourceImg, (w - dw) / 2, (h - dh) / 2, dw, dh);
+        }
+        const srcData = sCtx.getImageData(0, 0, w, h).data;
+
+        // 2. Récupérer le masque peint redimensionné
+        const mCanvas = document.createElement('canvas');
+        mCanvas.width = w;
+        mCanvas.height = h;
+        const mCtx = mCanvas.getContext('2d', { willReadFrequently: true });
+        mCtx.imageSmoothingEnabled = false;
+        mCtx.drawImage(maskCanvas, 0, 0, w, h);
+        const maskData = mCtx.getImageData(0, 0, w, h).data;
+
+        // 3. Calculer la carte des zones (0=noir forcé, 1=illustration, 2=cadre/texte)
+        const total = w * h;
+        const zoneMap = new Uint8Array(total);
+        const grayRaw = new Float32Array(total);
+
+        const pxPerMmX = w / fmt.wMm;
+        const pxPerMmY = h / fmt.hMm;
+        const borderX = state.borderMm * pxPerMmX;
+        const borderY = state.borderMm * pxPerMmY;
+        const cornerR = state.roundCorners ? 3.0 * pxPerMmX : 0;
+
+        const boxL = (state.boxLeft / 100) * w;
+        const boxR = (state.boxRight / 100) * w;
+        const boxT = (state.boxTop / 100) * h;
+        const boxB = (state.boxBottom / 100) * h;
+
+        let validCardPixels = 0;
+
+        for (let y = 0; y < h; y++) {
+          const row = y * w;
+          for (let x = 0; x < w; x++) {
+            const idx = row + x;
+            const p4 = idx * 4;
+            // Luminance Rec.709
+            grayRaw[idx] = 0.2126 * srcData[p4] + 0.7152 * srcData[p4 + 1] + 0.0722 * srcData[p4 + 2];
+
+            // Vérification coins arrondis R3mm (hors carte)
+            let outsideCard = false;
+            if (cornerR > 0) {
+              const cx = x < cornerR ? cornerR : (x > w - cornerR ? w - cornerR : x);
+              const cy = y < cornerR ? cornerR : (y > h - cornerR ? h - cornerR : y);
+              if (cx !== x && cy !== y) {
+                const dx = x - cx, dy = y - cy;
+                if (dx * dx + dy * dy > cornerR * cornerR) outsideCard = true;
+              }
+            }
+            if (outsideCard) {
+              zoneMap[idx] = 0;
+              continue;
+            }
+            validCardPixels++;
+
+            // Masque peint prioritaire
+            const ma = maskData[p4 + 3];
+            if (ma > 127) {
+              const mr = maskData[p4], mg = maskData[p4 + 1], mb = maskData[p4 + 2];
+              if (mb > 180 && mr < 120) zoneMap[idx] = 1;       // Cyan -> Illustration
+              else if (mr > 200 && mg > 120) zoneMap[idx] = 2;  // Ambre -> Texte 1-bit
+              else zoneMap[idx] = 0;                            // Rouge -> Noir pur
+              continue;
+            }
+
+            // Marge bordure noire extérieure
+            if (x < borderX || x >= w - borderX || y < borderY || y >= h - borderY) {
+              zoneMap[idx] = 0;
+              continue;
+            }
+
+            // Géométrie boîte d'illustration vs cadre
+            if (state.disableFrame || (x >= boxL && x <= boxR && y >= boxT && y <= boxB)) {
+              zoneMap[idx] = 1;
+            } else {
+              zoneMap[idx] = 2;
+            }
+          }
+        }
+
+        // 4. Prétraitement Illustration : Niveaux + Gamma + Unsharp Mask
+        const artBuf = new Float32Array(total);
+        const bp = state.blackPt;
+        const wp = Math.max(bp + 1, state.whitePt);
+        const range = wp - bp;
+        const invGamma = 1.0 / state.gamma;
+
+        for (let i = 0; i < total; i++) {
+          let v = (grayRaw[i] - bp) / range;
+          if (v < 0) v = 0;
+          else if (v > 1) v = 1;
+          v = Math.pow(v, invGamma) * 255;
+          if (state.invertArt) v = 255 - v;
+          artBuf[i] = v;
+        }
+
+        if (state.sharpen > 0) {
+          const radius = w > 1000 ? 2 : 1;
+          const blurred = boxBlurGray(artBuf, w, h, radius);
+          const amt = state.sharpen / 100;
+          for (let i = 0; i < total; i++) {
+            let v = artBuf[i] + amt * (artBuf[i] - blurred[i]);
+            artBuf[i] = v < 0 ? 0 : (v > 255 ? 255 : v);
+          }
+        }
+
+        // 5. Rendu du Calque 1 : Illustration
+        const layerArt = new Uint8Array(total);
+
+        if (state.artMode === 'gray') {
+          for (let i = 0; i < total; i++) {
+            if (zoneMap[i] === 1) layerArt[i] = artBuf[i] | 0;
+          }
+        } else if (state.artMode === 'binary') {
+          const th = state.artThreshold;
+          for (let i = 0; i < total; i++) {
+            if (zoneMap[i] === 1) layerArt[i] = artBuf[i] >= th ? 255 : 0;
+          }
+        } else {
+          // Tramage (Dithering)
+          const algo = state.ditherAlgo;
+          if (algo === 'bayer') {
+            for (let y = 0; y < h; y++) {
+              const row = y * w;
+              const bRow = BAYER4[y & 3];
+              for (let x = 0; x < w; x++) {
+                const idx = row + x;
+                if (zoneMap[idx] === 1) {
+                  layerArt[idx] = artBuf[idx] > bRow[x & 3] ? 255 : 0;
+                }
+              }
+            }
+          } else {
+            // Error diffusion sur copie flottante
+            const errBuf = new Float32Array(artBuf);
+            for (let y = 0; y < h; y++) {
+              const row = y * w;
+              for (let x = 0; x < w; x++) {
+                const idx = row + x;
+                if (zoneMap[idx] !== 1) continue;
+
+                const oldVal = errBuf[idx];
+                const newVal = oldVal >= 128 ? 255 : 0;
+                layerArt[idx] = newVal;
+                const err = oldVal - newVal;
+
+                if (algo === 'floyd') {
+                  if (x + 1 < w) errBuf[idx + 1] += err * 0.4375;
+                  if (y + 1 < h) {
+                    const r1 = row + w;
+                    if (x > 0) errBuf[r1 + x - 1] += err * 0.1875;
+                    errBuf[r1 + x] += err * 0.3125;
+                    if (x + 1 < w) errBuf[r1 + x + 1] += err * 0.0625;
+                  }
+                } else if (algo === 'atkinson') {
+                  const e = err * 0.125; // 1/8
+                  if (x + 1 < w) errBuf[idx + 1] += e;
+                  if (x + 2 < w) errBuf[idx + 2] += e;
+                  if (y + 1 < h) {
+                    const r1 = row + w;
+                    if (x > 0) errBuf[r1 + x - 1] += e;
+                    errBuf[r1 + x] += e;
+                    if (x + 1 < w) errBuf[r1 + x + 1] += e;
+                  }
+                  if (y + 2 < h) errBuf[row + w * 2 + x] += e;
+                } else if (algo === 'stucki') {
+                  const e = err / 42;
+                  if (x + 1 < w) errBuf[idx + 1] += e * 8;
+                  if (x + 2 < w) errBuf[idx + 2] += e * 4;
+                  if (y + 1 < h) {
+                    const r1 = row + w;
+                    if (x > 1) errBuf[r1 + x - 2] += e * 2;
+                    if (x > 0) errBuf[r1 + x - 1] += e * 4;
+                    errBuf[r1 + x] += e * 8;
+                    if (x + 1 < w) errBuf[r1 + x + 1] += e * 4;
+                    if (x + 2 < w) errBuf[r1 + x + 2] += e * 2;
+                  }
+                  if (y + 2 < h) {
+                    const r2 = row + w * 2;
+                    if (x > 1) errBuf[r2 + x - 2] += e * 1;
+                    if (x > 0) errBuf[r2 + x - 1] += e * 2;
+                    errBuf[r2 + x] += e * 4;
+                    if (x + 1 < w) errBuf[r2 + x + 1] += e * 2;
+                    if (x + 2 < w) errBuf[r2 + x + 2] += e * 1;
+                  }
+                } else {
+                  // Jarvis-Judice-Ninke (défaut)
+                  const e = err / 48;
+                  if (x + 1 < w) errBuf[idx + 1] += e * 7;
+                  if (x + 2 < w) errBuf[idx + 2] += e * 5;
+                  if (y + 1 < h) {
+                    const r1 = row + w;
+                    if (x > 1) errBuf[r1 + x - 2] += e * 3;
+                    if (x > 0) errBuf[r1 + x - 1] += e * 5;
+                    errBuf[r1 + x] += e * 7;
+                    if (x + 1 < w) errBuf[r1 + x + 1] += e * 5;
+                    if (x + 2 < w) errBuf[r1 + x + 2] += e * 3;
+                  }
+                  if (y + 2 < h) {
+                    const r2 = row + w * 2;
+                    if (x > 1) errBuf[r2 + x - 2] += e * 1;
+                    if (x > 0) errBuf[r2 + x - 1] += e * 3;
+                    errBuf[r2 + x] += e * 5;
+                    if (x + 1 < w) errBuf[r2 + x + 1] += e * 3;
+                    if (x + 2 < w) errBuf[r2 + x + 2] += e * 1;
+                  }
+                }
+              }
+            }
+          }
+        }
+
+        // 6. Rendu du Calque 2 : Cadre & Texte (1-bit chirurgical)
+        const layerFrame = new Uint8Array(total);
+        if (!state.disableFrame) {
+          let frameGray = grayRaw;
+          // Renforcement micro-texte (contraste local léger)
+          if (state.frameBoost > 0) {
+            const blurR = w > 1000 ? 2 : 1;
+            const b = boxBlurGray(grayRaw, w, h, blurR);
+            const boost = (state.frameBoost / 100) * 1.6;
+            frameGray = new Float32Array(total);
+            for (let i = 0; i < total; i++) {
+              let v = grayRaw[i] + boost * (grayRaw[i] - b[i]);
+              frameGray[i] = v < 0 ? 0 : (v > 255 ? 255 : v);
+            }
+          }
+
+          if (state.frameMode === 'adaptive') {
+            // Seuillage adaptatif O(1) via intégrale d'image
+            const sat = buildIntegralImage(frameGray, w, h);
+            const stride = w + 1;
+            const rad = Math.max(4, Math.round(w * 0.014));
+            // Sensibilité dérivée du curseur (plus le curseur est bas, plus on capte de détails)
+            const diffMin = Math.max(6, Math.round((state.frameThresh / 230) * 55));
+
+            for (let y = 0; y < h; y++) {
+              const y1 = Math.max(0, y - rad);
+              const y2 = Math.min(h - 1, y + rad);
+              const row = y * w;
+              for (let x = 0; x < w; x++) {
+                const idx = row + x;
+                if (zoneMap[idx] !== 2) continue;
+
+                const x1 = Math.max(0, x - rad);
+                const x2 = Math.min(w - 1, x + rad);
+                const area = (x2 - x1 + 1) * (y2 - y1 + 1);
+                const sum = sat[(y2 + 1) * stride + (x2 + 1)]
+                          - sat[y1 * stride + (x2 + 1)]
+                          - sat[(y2 + 1) * stride + x1]
+                          + sat[y1 * stride + x1];
+                const mean = sum / area;
+                // Détecte texte sombre sur fond clair OU texte très clair sur fond sombre
+                const delta = mean - frameGray[idx];
+                if (delta > diffMin || (-delta > diffMin + 14 && frameGray[idx] > 180)) {
+                  layerFrame[idx] = 255;
+                }
+              }
+            }
+          } else if (state.frameMode === 'silver_on_black') {
+            // Texte sombre & filets gravés en argent sur fond anodisé noir
+            const th = state.frameThresh;
+            for (let i = 0; i < total; i++) {
+              if (zoneMap[i] === 2) {
+                layerFrame[i] = frameGray[i] < th ? 255 : 0;
+              }
+            }
+          } else {
+            // Fidèle à la carte (Clair = Gravé)
+            const th = state.frameThresh;
+            for (let i = 0; i < total; i++) {
+              if (zoneMap[i] === 2) {
+                layerFrame[i] = frameGray[i] >= th ? 255 : 0;
+              }
+            }
+          }
+        }
+
+        // 7. Calcul du taux de surface gravée
+        let engravedSum = 0;
+        for (let i = 0; i < total; i++) {
+          const v = Math.max(layerArt[i], layerFrame[i]);
+          if (v > 0) engravedSum += v / 255;
+        }
+        const coveragePct = validCardPixels > 0 ? (engravedSum / validCardPixels) * 100 : 0;
+
+        return { w, h, layerArt, layerFrame, zoneMap, srcData, coveragePct };
+      }
+
+      /* =====================================================================
+         RENDU DE LA PRÉVISUALISATION
+         ===================================================================== */
+      function scheduleRender() {
+        if (renderTimer) cancelAnimationFrame(renderTimer);
+        renderTimer = requestAnimationFrame(renderPreview);
+      }
+
+      function renderPreview() {
+        const fmt = FORMATS[state.format];
+        const w = PREVIEW_W;
+        const h = Math.round(w * (fmt.hMm / fmt.wMm));
+
+        if (previewCanvas.width !== w || previewCanvas.height !== h) {
+          previewCanvas.width = w;
+          previewCanvas.height = h;
+        }
+
+        const res = processImage(w, h);
+        updateCoverageBadge(res.coveragePct);
+
+        const out = previewCtx.createImageData(w, h);
+        const d = out.data;
+        const total = w * h;
+
+        if (state.holdOriginal) {
+          d.set(res.srcData);
+          previewCtx.putImageData(out, 0, 0);
+          return;
+        }
+
+        const view = state.viewMode;
+
+        for (let y = 0; y < h; y++) {
+          const row = y * w;
+          // Reflet diagonal subtil pour l'aluminium brossé
+          const yNorm = y / h;
+          for (let x = 0; x < w; x++) {
+            const idx = row + x;
+            const p4 = idx * 4;
+            const vArt = res.layerArt[idx];
+            const vFrm = res.layerFrame[idx];
+            const v = vArt > vFrm ? vArt : vFrm;
+
+            if (view === 'zones') {
+              // Aperçu de la carte + surimpression colorée des zones
+              const r = res.srcData[p4], g = res.srcData[p4 + 1], b = res.srcData[p4 + 2];
+              const z = res.zoneMap[idx];
+              if (z === 1) {
+                // Cyan = Illustration
+                d[p4]     = r * 0.65 + 56 * 0.35;
+                d[p4 + 1] = g * 0.65 + 189 * 0.35;
+                d[p4 + 2] = b * 0.65 + 248 * 0.35;
+              } else if (z === 2) {
+                // Ambre = Cadre & Texte
+                d[p4]     = r * 0.68 + 245 * 0.32;
+                d[p4 + 1] = g * 0.68 + 158 * 0.32;
+                d[p4 + 2] = b * 0.68 + 11 * 0.32;
+              } else {
+                // Rouge sombre = Noir forcé
+                d[p4]     = r * 0.35 + 120 * 0.25;
+                d[p4 + 1] = g * 0.25;
+                d[p4 + 2] = b * 0.25;
+              }
+              d[p4 + 3] = 255;
+            } else if (view === 'laser') {
+              // Fichier brut N&B strict (Blanc = Gravé)
+              d[p4] = v;
+              d[p4 + 1] = v;
+              d[p4 + 2] = v;
+              d[p4 + 3] = 255;
+            } else {
+              // Métal simulé : Aluminium brossé argenté sur noir anodisé mat
+              const diag = (x / w) * 0.65 + yNorm * 0.35;
+              const sheen = Math.sin(diag * Math.PI * 2.2) * 14;
+              const grain = ((x * 17 + y * 31) & 7) - 3;
+
+              if (v === 0) {
+                const base = 14 + (sheen * 0.2) + (grain * 0.4);
+                d[p4]     = base;
+                d[p4 + 1] = base + 2;
+                d[p4 + 2] = base + 5;
+              } else {
+                const t = v / 255;
+                const alu = 206 + sheen + grain;
+                const base = 15;
+                d[p4]     = base + (alu - base) * t;
+                d[p4 + 1] = base + 2 + (alu + 4 - base) * t;
+                d[p4 + 2] = base + 5 + (alu + 12 - base) * t;
+              }
+              d[p4 + 3] = 255;
+            }
+          }
+        }
+
+        previewCtx.putImageData(out, 0, 0);
+        applyZoom();
+      }
+
+      function updateCoverageBadge(pct) {
+        const val = pct.toFixed(1) + ' %';
+        $('coverageVal').textContent = val;
+        const badge = $('coverageBadge');
+        badge.classList.remove('warn', 'danger');
+        if (pct > 55) badge.classList.add('danger');
+        else if (pct > 42) badge.classList.add('warn');
+      }
+
+      function applyZoom() {
+        if (window.innerWidth < 900 || state.zoom === 'fit') {
+          previewCanvas.style.width = '';
+          previewCanvas.style.height = '';
+          previewCanvas.style.maxWidth = '100%';
+          previewCanvas.style.maxHeight = '100%';
+        } else {
+          const factor = state.zoom === '200' ? 1.6 : 1.0;
+          previewCanvas.style.maxWidth = 'none';
+          previewCanvas.style.maxHeight = 'none';
+          previewCanvas.style.width = Math.round(previewCanvas.width * factor) + 'px';
+          previewCanvas.style.height = Math.round(previewCanvas.height * factor) + 'px';
+        }
+      }
+
+      /* =====================================================================
+         PINCEAU DE MASQUE TACTILE (SOURIS & DOIGT)
+         ===================================================================== */
+      function pushMaskHistory() {
+        maskHistory.push(maskCtx.getImageData(0, 0, MASK_W, MASK_H));
+        if (maskHistory.length > 20) maskHistory.shift();
+      }
+
+      function undoMask() {
+        if (maskHistory.length === 0) return;
+        const prev = maskHistory.pop();
+        maskCtx.putImageData(prev, 0, 0);
+        scheduleRender();
+      }
+
+      function resetMask() {
+        pushMaskHistory();
+        maskCtx.clearRect(0, 0, MASK_W, MASK_H);
+        scheduleRender();
+        showToast('Masque peint réinitialisé');
+      }
+
+      function getMaskCoords(e) {
+        const rect = previewCanvas.getBoundingClientRect();
+        const x = ((e.clientX - rect.left) / rect.width) * MASK_W;
+        const y = ((e.clientY - rect.top) / rect.height) * MASK_H;
+        return { x, y };
+      }
+
+      function paintStroke(p1, p2) {
+        maskCtx.save();
+        maskCtx.lineCap = 'round';
+        maskCtx.lineJoin = 'round';
+        maskCtx.lineWidth = state.brushSize;
+        if (state.brushMode === 1) maskCtx.strokeStyle = 'rgb(56, 189, 248)';      // Cyan -> Illustration
+        else if (state.brushMode === 2) maskCtx.strokeStyle = 'rgb(245, 158, 11)'; // Ambre -> Texte 1-bit
+        else maskCtx.strokeStyle = 'rgb(239, 68, 68)';                             // Rouge -> Noir pur
+
+        maskCtx.beginPath();
+        maskCtx.moveTo(p1.x, p1.y);
+        maskCtx.lineTo(p2.x, p2.y);
+        maskCtx.stroke();
+        maskCtx.restore();
+      }
+
+      previewCanvas.addEventListener('pointerdown', (e) => {
+        if (!state.brushActive) return;
+        e.preventDefault();
+        previewCanvas.setPointerCapture(e.pointerId);
+        pushMaskHistory();
+        state.isDrawing = true;
+        const pt = getMaskCoords(e);
+        state.lastPt = pt;
+        paintStroke(pt, { x: pt.x + 0.1, y: pt.y + 0.1 });
+        scheduleRender();
+      });
+
+      previewCanvas.addEventListener('pointermove', (e) => {
+        if (!state.brushActive || !state.isDrawing) return;
+        e.preventDefault();
+        const pt = getMaskCoords(e);
+        paintStroke(state.lastPt, pt);
+        state.lastPt = pt;
+        scheduleRender();
+      });
+
+      previewCanvas.addEventListener('pointerup', () => {
+        state.isDrawing = false;
+        state.lastPt = null;
+      });
+
+      function setBrushActive(active) {
+        state.brushActive = active;
+        previewCanvas.classList.toggle('brush-active', active);
+        $('brushStrip').classList.toggle('visible', active);
+        $('btnToggleBrush').textContent = active ? 'Désactiver le pinceau' : 'Activer le pinceau sur l\'aperçu';
+        $('btnToggleBrush').classList.toggle('primary', active);
+        $('btnToggleBrush').classList.toggle('cyan', !active);
+        if (active && state.viewMode !== 'zones') {
+          setViewMode('zones');
+        }
+      }
+
+      /* =====================================================================
+         IMPORT LOCAL (FICHIER, DRAG & DROP, PRESSE-PAPIERS)
+         ===================================================================== */
+      function loadImageFromBlob(blob, label) {
+        const url = URL.createObjectURL(blob);
+        const img = new Image();
+        img.onload = () => {
+          state.sourceImg = img;
+          state.cardTitle = slugify(label || 'carte-perso');
+          state.cardFaces = null;
+          $('btnFlipCard').classList.add('hidden');
+          $('currentCardLabel').textContent = label || 'Image importée';
+          URL.revokeObjectURL(url);
+          scheduleRender();
+          showToast('Image chargée avec succès');
+        };
+        img.onerror = () => {
+          URL.revokeObjectURL(url);
+          showToast('Impossible de lire ce fichier image');
+        };
+        img.src = url;
+      }
+
+      $('dropzone').addEventListener('click', () => $('fileInput').click());
+      $('fileInput').addEventListener('change', (e) => {
+        if (e.target.files && e.target.files[0]) {
+          loadImageFromBlob(e.target.files[0], e.target.files[0].name.replace(/\.[^.]+$/, ''));
+          e.target.value = '';
+        }
+      });
+
+      ['dragenter', 'dragover'].forEach(ev => {
+        window.addEventListener(ev, (e) => {
+          e.preventDefault();
+          $('dropzone').classList.add('dragover');
+        });
+      });
+      ['dragleave', 'drop'].forEach(ev => {
+        window.addEventListener(ev, (e) => {
+          e.preventDefault();
+          $('dropzone').classList.remove('dragover');
+        });
+      });
+      window.addEventListener('drop', (e) => {
+        const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+        if (file && file.type.startsWith('image/')) {
+          loadImageFromBlob(file, file.name.replace(/\.[^.]+$/, ''));
+        }
+      });
+      window.addEventListener('paste', (e) => {
+        const items = e.clipboardData && e.clipboardData.items;
+        if (!items) return;
+        for (const item of items) {
+          if (item.type.startsWith('image/')) {
+            loadImageFromBlob(item.getAsFile(), 'image-collee');
+            break;
+          }
+        }
+      });
+
+      /* =====================================================================
+         API SCRYFALL (RECHERCHE MULTILINGUE + ÉDITIONS ALTERNATIVES + RECTO/VERSO)
+         ===================================================================== */
+      function getCardImageUrl(card, faceIdx = 0, preferSmall = false) {
+        let uris = card.image_uris;
+        if (!uris && card.card_faces && card.card_faces[faceIdx]) {
+          uris = card.card_faces[faceIdx].image_uris;
+        }
+        if (!uris) return null;
+        if (preferSmall) return uris.small || uris.normal || uris.large || uris.png;
+        return uris.png || uris.large || uris.normal;
+      }
+
+      function getCardBadges(card) {
+        const tags = [];
+        if (card.set) tags.push({ txt: card.set.toUpperCase(), cls: '' });
+        if (card.border_color === 'borderless') tags.push({ txt: 'Borderless', cls: 'amber' });
+        if (card.frame_effects && card.frame_effects.includes('showcase')) tags.push({ txt: 'Showcase', cls: 'amber' });
+        if (card.frame === '1993' || card.frame === '1997') tags.push({ txt: 'Retro', cls: '' });
+        if (card.card_faces && card.card_faces.length > 1 && card.card_faces[0].image_uris) {
+          tags.push({ txt: 'R/V', cls: '' });
+        }
+        return tags;
+      }
+
+      function loadScryfallCard(card, fetchPrints = true) {
+        const hasTwoFaces = card.card_faces && card.card_faces.length > 1 && card.card_faces[0].image_uris;
+        state.cardFaces = hasTwoFaces ? card.card_faces : null;
+        state.currentFaceIdx = 0;
+        $('btnFlipCard').classList.toggle('hidden', !hasTwoFaces);
+
+        const url = getCardImageUrl(card, 0, false);
+        if (!url) {
+          showToast('Aucune image HD disponible pour cette carte');
+          return;
+        }
+
+        $('scryStatus').textContent = 'Chargement HD...';
+        const img = new Image();
+        img.crossOrigin = 'anonymous';
+        img.onload = () => {
+          state.sourceImg = img;
+          const displayName = card.printed_name || card.name;
+          state.cardTitle = slugify(`${displayName}-${card.set || ''}`);
+          $('currentCardLabel').textContent = `${displayName} (${(card.set || '').toUpperCase()})`;
+          $('scryStatus').textContent = 'Chargée';
+          scheduleRender();
+          showToast(`Carte chargée : ${displayName}`);
+        };
+        img.onerror = () => {
+          $('scryStatus').textContent = 'Erreur réseau / CORS';
+          showToast('Erreur de chargement de l\'image Scryfall (vérifiez votre connexion)');
+        };
+        img.src = url;
+
+        if (fetchPrints && card.prints_search_uri) {
+          loadAlternativePrints(card.prints_search_uri, card.id);
+        }
+      }
+
+      async function loadAlternativePrints(uri, currentId) {
+        const box = $('printsBox');
+        const strip = $('printsStrip');
+        try {
+          const resp = await fetch(uri);
+          if (!resp.ok) return;
+          const data = await resp.json();
+          const list = (data.data || []).filter(c => getCardImageUrl(c, 0, true));
+          if (list.length <= 1) {
+            box.classList.add('hidden');
+            return;
+          }
+          $('printsCount').textContent = `${list.length} versions`;
+          strip.innerHTML = '';
+          list.slice(0, 36).forEach(p => {
+            const el = document.createElement('div');
+            el.className = 'scry-card' + (p.id === currentId ? ' selected' : '');
+            const thumb = getCardImageUrl(p, 0, true);
+            const badges = getCardBadges(p).slice(0, 2).map(b => `<span class="tag ${b.cls}">${b.txt}</span>`).join('');
+            el.innerHTML = `<img src="${thumb}" loading="lazy" alt=""><div class="scry-meta"><div class="scry-tags">${badges}</div></div>`;
+            el.addEventListener('click', () => {
+              strip.querySelectorAll('.scry-card').forEach(x => x.classList.remove('selected'));
+              el.classList.add('selected');
+              loadScryfallCard(p, false);
+            });
+            strip.appendChild(el);
+          });
+          box.classList.remove('hidden');
+        } catch (_) {
+          box.classList.add('hidden');
+        }
+      }
+
+      async function searchScryfall() {
+        const q = $('scryQuery').value.trim();
+        if (!q) return;
+        $('scryStatus').textContent = 'Recherche...';
+        const resultsEl = $('scryResults');
+        resultsEl.classList.remove('hidden');
+        resultsEl.innerHTML = '<div style="grid-column:1/-1; text-align:center; padding:16px; color:var(--muted)">Recherche sur Scryfall...</div>';
+
+        try {
+          const url = `https://api.scryfall.com/cards/search?q=${encodeURIComponent(q)}&include_multilingual=true&unique=${state.scryUnique}`;
+          const resp = await fetch(url);
+          if (!resp.ok) {
+            const errData = await resp.json().catch(() => ({}));
+            throw new Error(errData.details || 'Aucune carte trouvée');
+          }
+          const data = await resp.json();
+          const cards = (data.data || []).filter(c => getCardImageUrl(c, 0, true));
+          $('scryStatus').textContent = `${cards.length} résultat(s)`;
+          resultsEl.innerHTML = '';
+
+          cards.slice(0, 24).forEach(card => {
+            const el = document.createElement('div');
+            el.className = 'scry-card';
+            const thumb = getCardImageUrl(card, 0, true);
+            const name = card.printed_name || card.name;
+            const badges = getCardBadges(card).slice(0, 2).map(b => `<span class="tag ${b.cls}">${b.txt}</span>`).join('');
+            el.innerHTML = `
+              <img src="${thumb}" loading="lazy" alt="">
+              <div class="scry-meta">
+                <div class="scry-name" title="${name}">${name}</div>
+                <div class="scry-tags">${badges}</div>
+              </div>`;
+            el.addEventListener('click', () => {
+              resultsEl.querySelectorAll('.scry-card').forEach(x => x.classList.remove('selected'));
+              el.classList.add('selected');
+              loadScryfallCard(card, true);
+            });
+            resultsEl.appendChild(el);
+          });
+        } catch (err) {
+          $('scryStatus').textContent = 'Erreur';
+          resultsEl.innerHTML = `<div style="grid-column:1/-1; padding:12px; color:#fca5a5; font-size:12.5px">${err.message || 'Impossible de contacter Scryfall (hors-ligne ?)'}</div>`;
+        }
+      }
+
+      $('btnScrySearch').addEventListener('click', searchScryfall);
+      $('scryQuery').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') searchScryfall();
+      });
+
+      $('btnFlipCard').addEventListener('click', () => {
+        if (!state.cardFaces) return;
+        state.currentFaceIdx = state.currentFaceIdx === 0 ? 1 : 0;
+        const face = state.cardFaces[state.currentFaceIdx];
+        const url = face.image_uris && (face.image_uris.png || face.image_uris.large || face.image_uris.normal);
+        if (!url) return;
+        const img = new Image();
+        img.crossOrigin = 'anonymous';
+        img.onload = () => {
+          state.sourceImg = img;
+          scheduleRender();
+          showToast(`Face affichée : ${state.currentFaceIdx === 0 ? 'Recto' : 'Verso'}`);
+        };
+        img.src = url;
+      });
+
+      /* =====================================================================
+         PRESETS & LOCALSTORAGE
+         ===================================================================== */
+      const LS_KEY = 'mtg_laser_prep_custom_presets_v1';
+
+      function loadCustomPresets() {
+        try {
+          return JSON.parse(localStorage.getItem(LS_KEY) || '[]');
+        } catch (_) {
+          return [];
+        }
+      }
+
+      function populatePresets() {
+        const sel = $('presetSelect');
+        const custom = loadCustomPresets();
+        sel.innerHTML = '';
+        [...BUILTIN_PRESETS, ...custom].forEach(p => {
+          const opt = document.createElement('option');
+          opt.value = p.id;
+          opt.textContent = p.name;
+          sel.appendChild(opt);
+        });
+      }
+
+      function applyPresetById(id) {
+        const all = [...BUILTIN_PRESETS, ...loadCustomPresets()];
+        const found = all.find(p => p.id === id);
+        if (!found) return;
+        Object.assign(state, found.settings);
+        syncControlsFromState();
+        scheduleRender();
+        showToast(`Preset appliqué : ${found.name}`);
+      }
+
+      $('presetSelect').addEventListener('change', (e) => applyPresetById(e.target.value));
+      $('btnOpenSavePreset').addEventListener('click', () => {
+        $('savePresetForm').classList.add('visible');
+        $('newPresetName').focus();
+      });
+      $('btnCancelSavePreset').addEventListener('click', () => {
+        $('savePresetForm').classList.remove('visible');
+      });
+      $('btnConfirmSavePreset').addEventListener('click', () => {
+        const name = $('newPresetName').value.trim();
+        if (!name) return;
+        const custom = loadCustomPresets();
+        const id = 'custom_' + Date.now();
+        custom.push({
+          id,
+          name: '★ ' + name,
+          settings: {
+            artMode: state.artMode, ditherAlgo: state.ditherAlgo, blackPt: state.blackPt,
+            whitePt: state.whitePt, gamma: state.gamma, sharpen: state.sharpen,
+            artThreshold: state.artThreshold, invertArt: state.invertArt,
+            disableFrame: state.disableFrame, frameMode: state.frameMode,
+            frameThresh: state.frameThresh, frameBoost: state.frameBoost
+          }
+        });
+        localStorage.setItem(LS_KEY, JSON.stringify(custom));
+        $('newPresetName').value = '';
+        $('savePresetForm').classList.remove('visible');
+        populatePresets();
+        $('presetSelect').value = id;
+        showToast('Preset sauvegardé');
+      });
+
+      /* =====================================================================
+         EXPORT 600 DPI / 300 DPI + GÉNÉRATEUR ZIP NATIF (STORE + CRC32)
+         ===================================================================== */
+      const CRC_TABLE = (() => {
+        const t = new Uint32Array(256);
+        for (let n = 0; n < 256; n++) {
+          let c = n;
+          for (let k = 0; k < 8; k++) c = (c & 1) ? (0xedb88320 ^ (c >>> 1)) : (c >>> 1);
+          t[n] = c >>> 0;
+        }
+        return t;
+      })();
+
+      function crc32(bytes) {
+        let c = 0xffffffff;
+        for (let i = 0; i < bytes.length; i++) c = CRC_TABLE[(c ^ bytes[i]) & 0xff] ^ (c >>> 8);
+        return (c ^ 0xffffffff) >>> 0;
+      }
+
+      // Crée un fichier ZIP non compressé (STORE) 100 % conforme, zéro dépendance
+      function buildZipBlob(files) {
+        const localParts = [];
+        const centralParts = [];
+        let offset = 0;
+        const encoder = new TextEncoder();
+
+        for (const f of files) {
+          const nameBytes = encoder.encode(f.name);
+          const data = f.bytes;
+          const crc = crc32(data);
+          const size = data.length;
+
+          // Local file header (30 bytes + name)
+          const lh = new Uint8Array(30 + nameBytes.length);
+          const lv = new DataView(lh.buffer);
+          lv.setUint32(0, 0x04034b50, true);
+          lv.setUint16(4, 20, true);
+          lv.setUint16(6, 0, true);
+          lv.setUint16(8, 0, true); // STORE
+          lv.setUint16(10, 0, true);
+          lv.setUint16(12, 0, true);
+          lv.setUint32(14, crc, true);
+          lv.setUint32(18, size, true);
+          lv.setUint32(22, size, true);
+          lv.setUint16(26, nameBytes.length, true);
+          lv.setUint16(28, 0, true);
+          lh.set(nameBytes, 30);
+
+          localParts.push(lh, data);
+
+          // Central directory header (46 bytes + name)
+          const ch = new Uint8Array(46 + nameBytes.length);
+          const cv = new DataView(ch.buffer);
+          cv.setUint32(0, 0x02014b50, true);
+          cv.setUint16(4, 20, true);
+          cv.setUint16(6, 20, true);
+          cv.setUint16(8, 0, true);
+          cv.setUint16(10, 0, true);
+          cv.setUint16(12, 0, true);
+          cv.setUint16(14, 0, true);
+          cv.setUint32(16, crc, true);
+          cv.setUint32(20, size, true);
+          cv.setUint32(24, size, true);
+          cv.setUint16(28, nameBytes.length, true);
+          cv.setUint16(30, 0, true);
+          cv.setUint16(32, 0, true);
+          cv.setUint16(34, 0, true);
+          cv.setUint16(36, 0, true);
+          cv.setUint32(38, 0, true);
+          cv.setUint32(42, offset, true);
+          ch.set(nameBytes, 46);
+
+          centralParts.push(ch);
+          offset += lh.length + size;
+        }
+
+        const centralSize = centralParts.reduce((s, a) => s + a.length, 0);
+        const eocd = new Uint8Array(22);
+        const ev = new DataView(eocd.buffer);
+        ev.setUint32(0, 0x06054b50, true);
+        ev.setUint16(4, 0, true);
+        ev.setUint16(6, 0, true);
+        ev.setUint16(8, files.length, true);
+        ev.setUint16(10, files.length, true);
+        ev.setUint32(12, centralSize, true);
+        ev.setUint32(16, offset, true);
+        ev.setUint16(20, 0, true);
+
+        return new Blob([...localParts, ...centralParts, eocd], { type: 'application/zip' });
+      }
+
+      function setExportProgress(visible, pct, text) {
+        $('exportProgress').classList.toggle('visible', visible);
+        $('exportProgressFill').style.width = pct + '%';
+        $('exportProgressPct').textContent = pct + '%';
+        if (text) $('exportProgressText').textContent = text;
+      }
+
+      function layerToPngBlob(w, h, buf, isCombined) {
+        return new Promise((resolve) => {
+          const c = document.createElement('canvas');
+          c.width = w;
+          c.height = h;
+          const ctx = c.getContext('2d');
+          const imgData = ctx.createImageData(w, h);
+          const d = imgData.data;
+
+          const directXcs = state.exportPolarity === 'xcs_direct'; // Noir = Gravé
+          const transparentBg = state.exportTransparent && !isCombined;
+
+          for (let i = 0; i < w * h; i++) {
+            const v = buf[i]; // 0 = non gravé, 255 = gravé
+            const p4 = i * 4;
+            if (v === 0) {
+              if (transparentBg) {
+                d[p4] = 0; d[p4 + 1] = 0; d[p4 + 2] = 0; d[p4 + 3] = 0;
+              } else {
+                const bg = directXcs ? 255 : 0;
+                d[p4] = bg; d[p4 + 1] = bg; d[p4 + 2] = bg; d[p4 + 3] = 255;
+              }
+            } else {
+              if (directXcs) {
+                // Noir = Gravé (intensité proportionnelle si niveaux de gris)
+                const cVal = 255 - v;
+                d[p4] = cVal; d[p4 + 1] = cVal; d[p4 + 2] = cVal;
+                d[p4 + 3] = transparentBg ? v : 255;
+              } else {
+                // Blanc = Gravé
+                d[p4] = v; d[p4 + 1] = v; d[p4 + 2] = v;
+                d[p4 + 3] = transparentBg ? v : 255;
+              }
+            }
+          }
+          ctx.putImageData(imgData, 0, 0);
+          c.toBlob((blob) => resolve(blob), 'image/png');
+        });
+      }
+
+      function triggerDownload(blob, filename) {
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 4000);
+      }
+
+      async function runExport(mode) {
+        const fmt = FORMATS[state.format];
+        const [w, h] = state.exportDpi === 600 ? fmt.dpi600 : fmt.dpi300;
+        const prefix = `${state.cardTitle}_${fmt.name}_${state.exportDpi}dpi`;
+
+        setExportProgress(true, 15, `Calcul ${w}×${h} px (${state.exportDpi} DPI)...`);
+        await new Promise(r => setTimeout(r, 30));
+
+        const res = processImage(w, h);
+        const combined = new Uint8Array(w * h);
+        for (let i = 0; i < w * h; i++) {
+          combined[i] = res.layerArt[i] > res.layerFrame[i] ? res.layerArt[i] : res.layerFrame[i];
+        }
+
+        setExportProgress(true, 60, 'Encodage PNG...');
+        await new Promise(r => setTimeout(r, 20));
+
+        if (mode === 'layer1') {
+          const b = await layerToPngBlob(w, h, res.layerArt, false);
+          triggerDownload(b, `${prefix}_01_Illustration.png`);
+        } else if (mode === 'layer2') {
+          const b = await layerToPngBlob(w, h, res.layerFrame, false);
+          triggerDownload(b, `${prefix}_02_Cadre_Textes.png`);
+        } else if (mode === 'combined') {
+          const b = await layerToPngBlob(w, h, combined, true);
+          triggerDownload(b, `${prefix}_03_Combinee.png`);
+        } else if (mode === 'zip' || mode === 'share') {
+          const b1 = await layerToPngBlob(w, h, res.layerArt, false);
+          const b2 = await layerToPngBlob(w, h, res.layerFrame, false);
+          const b3 = await layerToPngBlob(w, h, combined, true);
+
+          if (mode === 'share' && navigator.canShare) {
+            const files = [
+              new File([b1], `${prefix}_01_Illustration.png`, { type: 'image/png' }),
+              new File([b2], `${prefix}_02_Cadre_Textes.png`, { type: 'image/png' })
+            ];
+            if (navigator.canShare({ files })) {
+              setExportProgress(false, 100);
+              try {
+                await navigator.share({ title: `MTG Laser — ${state.cardTitle}`, files });
+                return;
+              } catch (_) { /* annulé par l'utilisateur */ return; }
+            }
+          }
+
+          setExportProgress(true, 88, 'Assemblage du fichier ZIP...');
+          const zipBlob = buildZipBlob([
+            { name: `${prefix}_01_Illustration.png`, bytes: new Uint8Array(await b1.arrayBuffer()) },
+            { name: `${prefix}_02_Cadre_Textes.png`, bytes: new Uint8Array(await b2.arrayBuffer()) },
+            { name: `${prefix}_03_Combinee.png`,     bytes: new Uint8Array(await b3.arrayBuffer()) }
+          ]);
+          triggerDownload(zipBlob, `${prefix}_xTool.zip`);
+        }
+
+        setExportProgress(true, 100, 'Export terminé !');
+        showToast('Export prêt !');
+        setTimeout(() => setExportProgress(false, 0), 1200);
+      }
+
+      /* =====================================================================
+         SYNCHRONISATION DES CONTRÔLES & ÉVÉNEMENTS
+         ===================================================================== */
+      function setViewMode(mode) {
+        state.viewMode = mode;
+        document.querySelectorAll('.preview-toolbar [data-view]').forEach(b => {
+          b.classList.toggle('active', b.dataset.view === mode);
+        });
+        scheduleRender();
+      }
+
+      function syncControlsFromState() {
+        $('cardFormat').value = state.format;
+        $('optRoundCorners').checked = state.roundCorners;
+        $('borderMm').value = state.borderMm;
+        $('valBorderMm').textContent = state.borderMm.toFixed(1) + ' mm';
+
+        $('boxTop').value = state.boxTop; $('valBoxTop').textContent = state.boxTop.toFixed(1) + '%';
+        $('boxBottom').value = state.boxBottom; $('valBoxBottom').textContent = state.boxBottom.toFixed(1) + '%';
+        $('boxLeft').value = state.boxLeft; $('valBoxLeft').textContent = state.boxLeft.toFixed(1) + '%';
+        $('boxRight').value = state.boxRight; $('valBoxRight').textContent = state.boxRight.toFixed(1) + '%';
+
+        $('artMode').value = state.artMode;
+        $('ditherAlgo').value = state.ditherAlgo;
+        $('ditherAlgoWrap').classList.toggle('hidden', state.artMode !== 'dither');
+        $('artThresholdWrap').classList.toggle('hidden', state.artMode !== 'binary');
+
+        $('blackPt').value = state.blackPt; $('valBlackPt').textContent = state.blackPt;
+        $('whitePt').value = state.whitePt; $('valWhitePt').textContent = state.whitePt;
+        $('gamma').value = state.gamma; $('valGamma').textContent = state.gamma.toFixed(2);
+        $('sharpen').value = state.sharpen; $('valSharpen').textContent = state.sharpen + ' %';
+        $('artThreshold').value = state.artThreshold; $('valArtThreshold').textContent = state.artThreshold;
+        $('invertArt').checked = state.invertArt;
+
+        $('disableFrame').checked = state.disableFrame;
+        $('frameControlsBox').style.opacity = state.disableFrame ? '0.45' : '1';
+        $('frameControlsBox').style.pointerEvents = state.disableFrame ? 'none' : 'auto';
+        $('frameMode').value = state.frameMode;
+        $('frameThresh').value = state.frameThresh; $('valFrameThresh').textContent = state.frameThresh;
+        $('frameBoost').value = state.frameBoost; $('valFrameBoost').textContent = state.frameBoost + ' %';
+
+        const hints = {
+          silver_on_black: 'Grave uniquement les lettres, symboles de mana et filets en argent fin sur l\'aluminium noir. Réduit fortement la chauffe sur plaques 0,2 mm.',
+          faithful: 'Conserve la tonalité d\'origine : les boîtes claires sont gravées en argent et le texte reste en noir anodisé.',
+          adaptive: 'Extrait automatiquement les micro-textes et contours par contraste local — idéal pour les cartes Borderless et Showcase.'
+        };
+        $('frameModeHint').textContent = hints[state.frameMode] || '';
+      }
+
+      // Onglets
+      function switchTab(tabId) {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tabId));
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === 'tab-' + tabId));
+      }
+      document.querySelectorAll('.tab-btn').forEach(b => {
+        b.addEventListener('click', () => switchTab(b.dataset.tab));
+      });
+      $('btnQuickSource').addEventListener('click', () => switchTab('source'));
+
+      // Modes d'aperçu & Original (maintenir)
+      document.querySelectorAll('.preview-toolbar [data-view]').forEach(b => {
+        b.addEventListener('click', () => setViewMode(b.dataset.view));
+      });
+      const holdBtn = $('btnHoldOriginal');
+      const startHold = (e) => { e.preventDefault(); state.holdOriginal = true; holdBtn.classList.add('active'); scheduleRender(); };
+      const endHold = () => { if (!state.holdOriginal) return; state.holdOriginal = false; holdBtn.classList.remove('active'); scheduleRender(); };
+      holdBtn.addEventListener('pointerdown', startHold);
+      window.addEventListener('pointerup', endHold);
+      window.addEventListener('pointercancel', endHold);
+
+      // Zoom desktop
+      document.querySelectorAll('#zoomControls button').forEach(b => {
+        b.addEventListener('click', () => {
+          state.zoom = b.dataset.zoom;
+          document.querySelectorAll('#zoomControls button').forEach(x => x.classList.toggle('active', x === b));
+          applyZoom();
+        });
+      });
+
+      // Scryfall unique toggle
+      document.querySelectorAll('#scryUniqueSeg button').forEach(b => {
+        b.addEventListener('click', () => {
+          state.scryUnique = b.dataset.unique;
+          document.querySelectorAll('#scryUniqueSeg button').forEach(x => x.classList.toggle('active', x === b));
+        });
+      });
+
+      // Contrôles Format & Zones
+      $('cardFormat').addEventListener('change', (e) => { state.format = e.target.value; scheduleRender(); });
+      $('optRoundCorners').addEventListener('change', (e) => { state.roundCorners = e.target.checked; scheduleRender(); });
+      $('borderMm').addEventListener('input', (e) => {
+        state.borderMm = parseFloat(e.target.value);
+        $('valBorderMm').textContent = state.borderMm.toFixed(1) + ' mm';
+        scheduleRender();
+      });
+
+      document.querySelectorAll('#zonePresets button').forEach(b => {
+        b.addEventListener('click', () => {
+          const zp = ZONE_PRESETS[b.dataset.zpreset];
+          if (!zp) return;
+          state.boxTop = zp.top; state.boxBottom = zp.bottom; state.boxLeft = zp.left; state.boxRight = zp.right;
+          state.disableFrame = (b.dataset.zpreset === 'uniform');
+          syncControlsFromState();
+          setViewMode('zones');
+          scheduleRender();
+        });
+      });
+
+      [['boxTop', 'valBoxTop'], ['boxBottom', 'valBoxBottom'], ['boxLeft', 'valBoxLeft'], ['boxRight', 'valBoxRight']].forEach(([k, vId]) => {
+        $(k).addEventListener('input', (e) => {
+          state[k] = parseFloat(e.target.value);
+          $(vId).textContent = state[k].toFixed(1) + '%';
+          scheduleRender();
+        });
+      });
+
+      // Pinceau
+      $('btnToggleBrush').addEventListener('click', () => setBrushActive(!state.brushActive));
+      $('btnBrushDone').addEventListener('click', () => { setBrushActive(false); setViewMode('metal'); });
+      $('btnBrushUndo').addEventListener('click', undoMask);
+      $('btnBrushUndoTop').addEventListener('click', undoMask);
+      $('btnBrushReset').addEventListener('click', resetMask);
+      $('brushSize').addEventListener('input', (e) => {
+        state.brushSize = parseInt(e.target.value, 10);
+        $('valBrushSize').textContent = state.brushSize + ' px';
+      });
+      document.querySelectorAll('#brushModeSeg button').forEach(b => {
+        b.addEventListener('click', () => {
+          state.brushMode = parseInt(b.dataset.bmode, 10);
+          document.querySelectorAll('#brushModeSeg button').forEach(x => x.classList.toggle('active', x === b));
+        });
+      });
+
+      // Contrôles Illustration
+      $('artMode').addEventListener('change', (e) => {
+        state.artMode = e.target.value;
+        syncControlsFromState();
+        scheduleRender();
+      });
+      $('ditherAlgo').addEventListener('change', (e) => { state.ditherAlgo = e.target.value; scheduleRender(); });
+      $('blackPt').addEventListener('input', (e) => { state.blackPt = parseInt(e.target.value, 10); $('valBlackPt').textContent = state.blackPt; scheduleRender(); });
+      $('whitePt').addEventListener('input', (e) => { state.whitePt = parseInt(e.target.value, 10); $('valWhitePt').textContent = state.whitePt; scheduleRender(); });
+      $('gamma').addEventListener('input', (e) => { state.gamma = parseFloat(e.target.value); $('valGamma').textContent = state.gamma.toFixed(2); scheduleRender(); });
+      $('sharpen').addEventListener('input', (e) => { state.sharpen = parseInt(e.target.value, 10); $('valSharpen').textContent = state.sharpen + ' %'; scheduleRender(); });
+      $('artThreshold').addEventListener('input', (e) => { state.artThreshold = parseInt(e.target.value, 10); $('valArtThreshold').textContent = state.artThreshold; scheduleRender(); });
+      $('invertArt').addEventListener('change', (e) => { state.invertArt = e.target.checked; scheduleRender(); });
+
+      // Contrôles Cadre & Texte
+      $('disableFrame').addEventListener('change', (e) => { state.disableFrame = e.target.checked; syncControlsFromState(); scheduleRender(); });
+      $('frameMode').addEventListener('change', (e) => { state.frameMode = e.target.value; syncControlsFromState(); scheduleRender(); });
+      $('frameThresh').addEventListener('input', (e) => { state.frameThresh = parseInt(e.target.value, 10); $('valFrameThresh').textContent = state.frameThresh; scheduleRender(); });
+      $('frameBoost').addEventListener('input', (e) => { state.frameBoost = parseInt(e.target.value, 10); $('valFrameBoost').textContent = state.frameBoost + ' %'; scheduleRender(); });
+
+      // Contrôles Export
+      $('exportDpi').addEventListener('change', (e) => { state.exportDpi = parseInt(e.target.value, 10); });
+      $('exportPolarity').addEventListener('change', (e) => { state.exportPolarity = e.target.value; });
+      $('exportTransparent').addEventListener('change', (e) => { state.exportTransparent = e.target.checked; });
+
+      $('btnExpLayer1').addEventListener('click', () => runExport('layer1'));
+      $('btnExpLayer2').addEventListener('click', () => runExport('layer2'));
+      $('btnExpCombined').addEventListener('click', () => runExport('combined'));
+      $('btnExpZip').addEventListener('click', () => runExport('zip'));
+      $('btnShareMobile').addEventListener('click', () => runExport('share'));
+
+      if (navigator.share && navigator.canShare) {
+        $('btnShareMobile').classList.remove('hidden');
+      }
+
+      window.addEventListener('resize', applyZoom);
+
+      /* =====================================================================
+         INITIALISATION
+         ===================================================================== */
+      populatePresets();
+      syncControlsFromState();
+      state.sourceImg = createDemoCard();
+      scheduleRender();
+    })();
+  </script>
+</body>
+</html>
